@@ -1,0 +1,29 @@
+server:
+  port: 9999
+
+spring:
+  application:
+    name: config-service
+  cloud:
+    config:
+      server:
+        git:
+          # Remplacez par l'URL de votre repo GitHub
+          uri: https://github.com/MMKaroui/config-repo.git
+          username: MMKaroui
+          password: ${CONFIG_REPO_TOKEN}
+          default-label: main
+          # Si votre repo est privé, décommentez les lignes suivantes :
+          # username: votre-utilisateur
+          # password: votre-personal-access-token
+
+          # Force la recherche dans la branche principale
+
+
+          # Optionnel : si vos fichiers sont dans un sous-dossier du repo
+          # search-paths: configurations
+
+# Pour voir les logs de récupération des fichiers
+logging:
+  level:
+    org.springframework.cloud.config.server: DEBUG

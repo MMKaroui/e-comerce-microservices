@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: inventory-service
+  config:
+    import: "optional:configserver:http://localhost:9999"
+  profiles:
+    active: ${APP_PROFILE:dev} # Utilise APP_PROFILE, sinon 'dev' par défaut
